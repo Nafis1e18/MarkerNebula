@@ -1,0 +1,12 @@
+.vscode/**
+.vscode-test/**
+.venv/**
+src/**
+**/*.map
+**/*.ts
+**/tsconfig.json
+**/__pycache__/**
+.gitignore
+*.vsix
+examples/**
+!examples/sample.ipywb

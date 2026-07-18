@@ -1,0 +1,37 @@
+{
+  "metadata": {
+    "name": "sample",
+    "kernelspec": { "name": "python3", "display_name": "Python 3" },
+    "ipywb_version": "1.0"
+  },
+  "cells": [
+    {
+      "id": "cell-intro",
+      "type": "whiteboard",
+      "canvas": {
+        "width": 1600,
+        "height": 1000,
+        "strokes": [
+          {
+            "color": "#1f6feb",
+            "size": 4,
+            "points": [
+              { "x": 100, "y": 100, "pressure": 0.6 },
+              { "x": 300, "y": 140, "pressure": 0.7 },
+              { "x": 500, "y": 100, "pressure": 0.5 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cell-code",
+      "type": "code",
+      "source": "import math\nprint(math.pi)",
+      "outputs": [
+        { "type": "stream", "name": "stdout", "text": "3.141592653589793\n" }
+      ],
+      "execution_count": 1
+    }
+  ]
+}

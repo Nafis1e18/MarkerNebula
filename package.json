@@ -1,0 +1,138 @@
+{
+  "name": "marker-nebula",
+  "displayName": "MarkerNebula",
+  "description": "Whiteboard + code notebooks for VS Code. Native notebook UI (Shift+Enter, kernel picker, undo) where markdown cells are replaced by freeform drawing boards for graphics tablets.",
+  "version": "0.2.0",
+  "publisher": "nafis1e18",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Nafis1e18/MarkerNebula"
+  },
+  "icon": "icon.png",
+  "preview": true,
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Notebooks", "Visualization", "Other"],
+  "keywords": ["notebook", "whiteboard", "jupyter", "drawing", "graphics tablet", "python", "sketch"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "notebooks": [
+      {
+        "type": "markernebula-ipywb",
+        "displayName": "MarkerNebula Whiteboard Notebook",
+        "selector": [
+          { "filenamePattern": "*.ipywb" }
+        ]
+      }
+    ],
+    "notebookRenderer": [
+      {
+        "id": "markernebula-board",
+        "displayName": "MarkerNebula Board",
+        "entrypoint": "./webview/boardRenderer.js",
+        "mimeTypes": ["x-application/markernebula-board"],
+        "requiresMessaging": "always"
+      }
+    ],
+    "languages": [
+      {
+        "id": "markernebula-board",
+        "aliases": ["Whiteboard (MarkerNebula)"]
+      }
+    ],
+    "commands": [
+      {
+        "command": "markernebula.newNotebook",
+        "title": "MarkerNebula: New Whiteboard Notebook"
+      },
+      {
+        "command": "markernebula.insertBoardCell",
+        "title": "MarkerNebula: Insert Board Cell",
+        "shortTitle": "+ Board",
+        "icon": "$(paintcan)"
+      },
+      {
+        "command": "markernebula.insertBoardCellBelow",
+        "title": "Insert Board Below",
+        "icon": "$(paintcan)"
+      },
+      {
+        "command": "markernebula.insertBoardCellAbove",
+        "title": "Insert Board Above",
+        "icon": "$(paintcan)"
+      },
+      {
+        "command": "markernebula.convertCellToBoard",
+        "title": "Convert to Whiteboard",
+        "icon": "$(paintcan)"
+      },
+      {
+        "command": "markernebula.restartKernel",
+        "title": "MarkerNebula: Restart Kernel"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "markernebula.insertBoardCell",
+        "key": "ctrl+alt+b",
+        "mac": "cmd+alt+b",
+        "when": "notebookType == 'markernebula-ipywb'"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "markernebula.newNotebook",
+          "group": "navigation"
+        }
+      ],
+      "notebook/toolbar": [
+        {
+          "command": "markernebula.insertBoardCell",
+          "group": "navigation@1",
+          "when": "notebookType == 'markernebula-ipywb'"
+        }
+      ],
+      "notebook/cell/title": [
+        {
+          "command": "markernebula.insertBoardCellBelow",
+          "group": "inline@1",
+          "when": "notebookType == 'markernebula-ipywb'"
+        },
+        {
+          "command": "markernebula.convertCellToBoard",
+          "group": "inline@2",
+          "when": "notebookType == 'markernebula-ipywb' && notebookCellType == 'markup'"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "MarkerNebula",
+      "properties": {
+        "markernebula.pythonPath": {
+          "type": "string",
+          "default": "python",
+          "description": "Python interpreter used by the default MarkerNebula kernel (python/kernel_bridge.py). If the Python extension is installed, its discovered environments also appear in the notebook kernel picker."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.11.0",
+    "@types/uuid": "^9.0.0",
+    "typescript": "^5.4.0",
+    "@vscode/vsce": "^2.24.0"
+  },
+  "dependencies": {
+    "uuid": "^9.0.1"
+  }
+}
